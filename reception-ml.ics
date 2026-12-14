@@ -7,7 +7,7 @@ BEGIN:VEVENT
 UID:walimah-20270110@alrazination.github.io
 DTSTAMP:20261126T050000Z
 DTSTART:20270110T113000Z
-DTEND:20270110T143000Z
+DTEND:20270110T153000Z
 SUMMARY:റിസപ്ഷൻ · റാസിൻ & സഹർ · റസീ
  ൻ & നഈമ
 LOCATION:ഇവന്റോ ഓഡിറ്റോറിയം\, അമര
@@ -21,7 +21,7 @@ URL:https://alrazination.github.io/reception/?lang=ml
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:നാളെ റിസപ്ഷൻ\, വൈകിട്ട് 5
-  മുതൽ 8 വരെ\, ഇൻ ഷാ അല്ലാഹ്
+  മുതൽ 9 വരെ\, ഇൻ ഷാ അല്ലാഹ്
 TRIGGER:-P1D
 END:VALARM
 BEGIN:VALARM

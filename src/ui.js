@@ -7,7 +7,7 @@ export const NAME = (P.get('to') || '').replace(/\s+/g, ' ').trim().slice(0, 48)
 export const I18N = window.I18N || { lang: 'en', t: k => k, on() { }, set() { }, apply() { } };
 export const t = (...a) => I18N.t(...a);
 const CFG = window.INVITE || {};
-const START = Date.UTC(2027, 0, 10, 11, 30), FIN = Date.UTC(2027, 0, 10, 14, 30), DAY0 = Date.UTC(2027, 0, 9, 18, 30); // 5 to 8 PM India time
+const START = Date.UTC(2027, 0, 10, 11, 30), FIN = Date.UTC(2027, 0, 10, 15, 30), DAY0 = Date.UTC(2027, 0, 9, 18, 30); // 5 to 9 PM India time
 let skew = 0;
 { const ov = P.get('now'); if (ov) { const d = new Date(/[zZ]|[+-]\d\d:?\d\d$/.test(ov) ? ov : ov + '+05:30'); if (!isNaN(d)) skew = d - Date.now(); } }
 const now = () => Date.now() + skew;
@@ -53,7 +53,7 @@ export function initUI(hooks = {}) {
 
   $('calbtn').onclick = () => {
     const link = personalLink(NAME, I18N.lang);
-    $('calg').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(t('calEvent')) + '&dates=20270110T113000Z/20270110T143000Z&location=' + encodeURIComponent(t('venue')) + '&details=' + encodeURIComponent(t('calDetails', link, CFG.map || ''));
+    $('calg').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(t('calEvent')) + '&dates=20270110T113000Z/20270110T153000Z&location=' + encodeURIComponent(t('venue')) + '&details=' + encodeURIComponent(t('calDetails', link, CFG.map || ''));
     $('cali').href = I18N.lang === 'ml' ? 'reception-ml.ics' : 'reception.ics';
     openM('calM');
   };
@@ -68,8 +68,8 @@ function maker() {
   document.documentElement.classList.add('make');
   let lang = 'en';
   const msg = (n, u) => lang === 'ml'
-    ? 'അസ്സലാമു അലൈക്കും' + (n ? ' ' + n : '') + ' 🌸\n\nറാസിൻ & സഹർ, റസീൻ & നഈമ എന്നിവരുടെ റിസപ്ഷനിലേക്ക് നിങ്ങളെ സ്നേഹപൂർവ്വം ക്ഷണിക്കുന്നു.\n\n2027 ജനുവരി 10, ഞായറാഴ്ച · വൈകിട്ട് 5 മുതൽ 8 വരെ\nഇവന്റോ ഓഡിറ്റോറിയം, അമരമ്പലം\n\nക്ഷണക്കത്ത് തുറക്കൂ (ശബ്ദം ഓൺ ചെയ്ത് കാണുന്നതാണ് നല്ലത്):\n' + u
-    : 'Assalamu alaikum' + (n ? ' ' + n : '') + ' 🌸\n\nWith hearts full of joy, we invite you to the Reception of Razin & Sahar and Razeen & Naeema.\n\nSunday, 10 January 2027 · 5 to 8 PM\nEvento Auditorium, Amarambalam\n\nOpen your invitation (best with sound on):\n' + u;
+    ? 'അസ്സലാമു അലൈക്കും' + (n ? ' ' + n : '') + ' 🌸\n\nറാസിൻ & സഹർ, റസീൻ & നഈമ എന്നിവരുടെ റിസപ്ഷനിലേക്ക് നിങ്ങളെ സ്നേഹപൂർവ്വം ക്ഷണിക്കുന്നു.\n\n2027 ജനുവരി 10, ഞായറാഴ്ച · വൈകിട്ട് 5 മുതൽ 9 വരെ\nഇവന്റോ ഓഡിറ്റോറിയം, അമരമ്പലം\n\nക്ഷണക്കത്ത് തുറക്കൂ (ശബ്ദം ഓൺ ചെയ്ത് കാണുന്നതാണ് നല്ലത്):\n' + u
+    : 'Assalamu alaikum' + (n ? ' ' + n : '') + ' 🌸\n\nWith hearts full of joy, we invite you to the Reception of Razin & Sahar and Razeen & Naeema.\n\nSunday, 10 January 2027 · 5 to 9 PM\nEvento Auditorium, Amarambalam\n\nOpen your invitation (best with sound on):\n' + u;
   const copy = (x, b) => (navigator.clipboard ? navigator.clipboard.writeText(x) : Promise.reject()).then(() => { const o = b.textContent; b.textContent = 'Copied'; setTimeout(() => b.textContent = o, 1200); }).catch(() => prompt('Copy this:', x));
   const row = n => { const u = personalLink(n, lang), d = document.createElement('div'); d.className = 'row';
     d.innerHTML = '<b></b><code></code><button>Copy link</button><a class="mb" target="_blank" rel="noopener">Send on WhatsApp</a><a class="mb ghost" target="_blank" rel="noopener">Preview</a>';
