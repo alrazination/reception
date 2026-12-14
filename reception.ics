@@ -7,7 +7,7 @@ BEGIN:VEVENT
 UID:walimah-20270110@alrazination.github.io
 DTSTAMP:20261126T050000Z
 DTSTART:20270110T113000Z
-DTEND:20270110T143000Z
+DTEND:20270110T153000Z
 SUMMARY:Reception · Razin & Sahar · Razeen & Naeema
 LOCATION:Evento Auditorium\, Amarambalam
 DESCRIPTION:You are warmly invited to the Reception of Razin & Sahar and Ra
@@ -16,7 +16,7 @@ DESCRIPTION:You are warmly invited to the Reception of Razin & Sahar and Ra
 URL:https://alrazination.github.io/reception/
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Reception tomorrow\, 5 to 8 PM\, in shaa Allah
+DESCRIPTION:Reception tomorrow\, 5 to 9 PM\, in shaa Allah
 TRIGGER:-P1D
 END:VALARM
 BEGIN:VALARM
